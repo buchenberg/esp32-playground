@@ -1,0 +1,6 @@
+.pio/
+.vscode/
+*.log
+
+# Local credentials (template include/secrets.h.example is tracked)
+include/secrets.h

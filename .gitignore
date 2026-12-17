@@ -1,0 +1,7 @@
+# Credentials: every project keeps real values in include/secrets.h and tracks
+# only include/secrets.h.example. Ignored again here as a belt-and-braces
+# measure, so a missing per-project .gitignore cannot publish a WiFi password.
+secrets.h
+
+.DS_Store
+*.log

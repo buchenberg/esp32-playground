@@ -1,0 +1,7 @@
+.pio/
+.vscode/
+*.log
+
+# No credentials today (the sketch is offline), kept for symmetry with the
+# other projects so adding WiFi later cannot leak a password.
+include/secrets.h

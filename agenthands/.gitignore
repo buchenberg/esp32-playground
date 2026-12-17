@@ -1,0 +1,8 @@
+.pio/
+include/secrets.h
+mcp/esp32mcp
+training/.venv/
+training/__pycache__/
+training/model.pt
+training/verify_core
+training/*.log
