@@ -1,4 +1,5 @@
 .pio/
+src/web_html.h
 include/secrets.h
 mcp/esp32mcp
 training/.venv/

@@ -58,9 +58,14 @@ inline String operator+(const String& a, const char* b) {
 inline String operator+(const char* a, const String& b) {
   return String(a + static_cast<const std::string&>(b));
 }
-template <typename T>
+// Numeric only: an unconstrained T also matched String itself, which newer
+// libc++ overloads turned into an ambiguous std::string + String.
+template <typename T,
+          typename = std::enable_if_t<std::is_arithmetic_v<T> && !std::is_same_v<T, bool> &&
+                                      !std::is_same_v<T, char>>>
 String operator+(const String& a, T number) {
-  return String(static_cast<const std::string&>(a) + String(number));
+  return String(static_cast<const std::string&>(a) +
+                static_cast<const std::string&>(String(number)));
 }
 
 class EspSim {

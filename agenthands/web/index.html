@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>agent hands</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>agent hands &middot; esp32</h1>
+<div class="grid">
+  <section class="panel">
+    <h2>virtual leds</h2>
+    <div class="leds" id="leds"></div>
+    <p class="hint">click to toggle &middot; the agent drives these over MCP</p>
+  </section>
+  <section class="panel">
+    <h2>gauge</h2>
+    <div class="gaugeNum" id="gaugeNum">0</div>
+    <div class="bar"><i id="gaugeBar"></i></div>
+  </section>
+  <section class="panel">
+    <h2>label</h2>
+    <div class="label" id="label">&mdash;</div>
+  </section>
+  <section class="panel" style="min-width:440px">
+    <h2>liquid network &middot; 8 neurons</h2>
+    <div class="seg" id="engine">
+      <button data-engine="handpicked">hand-picked</button>
+      <button data-engine="trained">trained</button>
+    </div>
+    <div class="neurons" id="neurons" style="margin-top:12px"></div>
+    <canvas id="trace" width="560" height="96"></canvas>
+    <p class="hint" id="traceNote">&mdash;</p>
+    <div class="ctl">
+      <span class="chk">drive</span>
+      <span class="seg" style="flex:1">
+        <button data-drive="auto">auto 0.15 Hz</button>
+        <button data-drive="manual">manual</button>
+        <button data-drive="sine">sine</button>
+      </span>
+    </div>
+    <div class="ctl">
+      <span class="chk">level</span>
+      <input type="range" id="stim" min="0" max="100" value="50" aria-label="manual level">
+      <span class="mono" id="uNow">0.00</span>
+    </div>
+    <div class="ctl">
+      <span class="chk">sine Hz</span>
+      <input type="range" id="hz" min="30" max="300" value="85" aria-label="sine frequency">
+      <span class="mono" id="hzNow">0.85</span>
+    </div>
+    <div class="ctl">
+      <button class="btn" id="pause">pause</button>
+      <button class="btn" id="step">step 20 ms</button>
+      <span class="mono" id="tick">0</span>
+    </div>
+    <p class="hint">both networks run every tick &middot; the toggle picks which one you are looking at</p>
+  </section>
+  <section class="panel" style="min-width:400px">
+    <h2>what each neuron is doing</h2>
+    <table class="n" id="ntable">
+      <thead><tr>
+        <th>#</th><th>&tau; base</th><th>&tau; now</th><th id="hDrive">drive</th>
+        <th>pull</th><th>state</th><th>&Delta; tick</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="eq" id="eq">&mdash;</div>
+    <p class="hint">click a row to unpack its arithmetic &middot; &tau; <i>now</i> is the time constant in force this tick</p>
+  </section>
+  <section class="panel" style="min-width:320px">
+    <h2>trained classifier</h2>
+    <div class="cbars" id="cbars"></div>
+    <div class="verdict" id="verdict">&mdash;</div>
+    <canvas id="curve" width="330" height="66" style="margin-top:14px"></canvas>
+    <p class="hint" id="curveNote">&mdash;</p>
+  </section>
+  <section class="panel">
+    <h2>board</h2>
+    <dl>
+      <dt>link</dt><dd><span class="dot" id="live"></span><span id="link">connecting</span></dd>
+      <dt>ip</dt><dd id="ip">&mdash;</dd>
+      <dt>rssi</dt><dd id="rssi">&mdash;</dd>
+      <dt>heap</dt><dd id="heap">&mdash;</dd>
+      <dt>uptime</dt><dd id="up">&mdash;</dd>
+      <dt>slot</dt><dd id="slot">&mdash;</dd>
+      <dt>pulses</dt><dd id="pulses">&mdash;</dd>
+      <dt>pins</dt><dd id="pins">&mdash;</dd>
+    </dl>
+  </section>
+</div>
+<script src="base.js"></script>
+<script src="lnn.js"></script>
+</body></html>

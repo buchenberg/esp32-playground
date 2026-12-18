@@ -8,11 +8,16 @@ CXX ?= c++
 CXXFLAGS ?= -std=c++17 -O2 -Wall -pthread
 SIM = build/agenthands-sim
 HEADERS = $(wildcard shim/*.h) $(wildcard ../include/*.h)
+EMBED = ../src/web_html.h
 
 .PHONY: all run clean
 all: $(SIM)
 
-$(SIM): host.cpp ../src/main.cpp $(HEADERS)
+# Same generator PlatformIO runs pre-build, so the sim serves the same page.
+$(EMBED): $(wildcard ../web/*) ../tools/embed_web.py
+	python3 ../tools/embed_web.py
+
+$(SIM): host.cpp ../src/main.cpp $(EMBED) $(HEADERS)
 	@mkdir -p build
 	$(CXX) $(CXXFLAGS) -Ishim -I../include host.cpp ../src/main.cpp -o $@
 

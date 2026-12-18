@@ -28,6 +28,9 @@ make -C native run                  # needs only a C++17 compiler
 # then open http://127.0.0.1:2020/
 ```
 
+The Makefile regenerates `src/web_html.h` from `web/` the same way
+`platformio.ini` does, so the sim serves the identical page.
+
 Real: every route, the embedded page, the 50 Hz tick, the trained weights.
 Simulated: WiFi (always "connected"; `/status` reports the chip as `host-sim`),
 GPIO (levels are kept in memory and echoed on stdout, which is the only way to
@@ -61,8 +64,15 @@ HTTP 400, so a stray tool call cannot brick the boot.
 
 ## Web UI
 
-Open `http://yaah-esp32.local/` (or the IP the board prints). One self-contained page,
-no build step, no filesystem — the HTML is a `PROGMEM` string served from flash.
+Open `http://yaah-esp32.local/` (or the IP the board prints). One self-contained
+page, served from flash with no filesystem.
+
+The source lives in `web/` as plain, separately editable files — `index.html`,
+`style.css`, `base.js` (LEDs, gauge, label, board panel) and `lnn.js` (both
+liquid-network panels). `tools/embed_web.py` inlines the stylesheet and scripts
+into the markup and regenerates `src/web_html.h` (gitignored); both builds run
+it first, so the served page is the same from the board and the host sim.
+`web/index.html` also opens directly in a browser while iterating on the UI.
 
 - **8 virtual LEDs** — click to toggle, or let the agent drive them over MCP
 - **gauge** — 0-100, for levels and percentages
