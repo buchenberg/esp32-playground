@@ -1,13 +1,14 @@
 # esp32
 
-Three PlatformIO projects for one ESP32 dev board, written as a learning
-progression: blink it, find the LED, then hand it to an agent.
+Four PlatformIO projects for one ESP32 dev board, written as a learning
+progression: blink it, find the LED, hand it to an agent, then make it sing.
 
 | Project | What it is |
 |---|---|
 | [`blinky/`](blinky/) | WiFi + ArduinoOTA + a heartbeat. The "hello world", kept because every later project reuses its OTA setup. |
 | [`ledhunt/`](ledhunt/) | Sweeps 18 known-safe pins to find which one lights the onboard LED. **Unresolved** — see below. |
 | [`agenthands/`](agenthands/) | The real one: a board API, a browser UI, two on-device liquid neural networks, and a stdio MCP server so an agent can drive the hardware. |
+| [`voicebox/`](voicebox/) | The ESP32 as an instrument: a Mutable-style 24-model macro oscillator (vendored Plaits DSP), I2S audio out, knob panel over HTTP, and a host WAV renderer. |
 
 Each project has its own README. [`agenthands/README.md`](agenthands/README.md) is
 the substantial one — API surface, the training pipeline, and the two
