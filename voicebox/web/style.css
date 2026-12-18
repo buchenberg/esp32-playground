@@ -1,0 +1,25 @@
+:root{--bg:#0b0f14;--fg:#c9d4e3;--dim:#5b6b80;--on:#4ade80;--off:#1b2531;--edge:#1f2b38;--accent:#38bdf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;padding:26px}
+h1{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin:0 0 22px;font-weight:600}
+.grid{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.panel{border:1px solid var(--edge);border-radius:12px;padding:16px 18px;min-width:250px;background:#0d1319}
+.panel.wide{min-width:440px}
+.panel h2{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0 0 14px;font-weight:600}
+.hint{color:var(--dim);font-size:11px;margin:14px 0 0}
+.engines{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.engines button{background:#111a22;color:var(--dim);border:1px solid var(--edge);border-radius:7px;padding:5px 4px;font:inherit;font-size:11px;cursor:pointer;text-align:left;transition:background .12s,color .12s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.engines button.on{color:#08111a;background:var(--accent);border-color:var(--accent);font-weight:600}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:12px}
+.ctl input[type=range]{flex:1;accent-color:#38bdf8}
+.chk{color:var(--dim);font-size:11px;display:flex;align-items:center;gap:5px;white-space:nowrap;min-width:66px}
+.mono{font-variant-numeric:tabular-nums;color:var(--accent);font-size:12px;min-width:38px;text-align:right}
+.mono.wide{min-width:52px}
+.btn{background:#111a22;color:var(--fg);border:1px solid var(--edge);border-radius:7px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+.btn.on{color:#08111a;background:var(--on);border-color:var(--on);font-weight:600}
+canvas{width:100%;height:auto;display:block;background:#080d12;border:1px solid var(--edge);border-radius:7px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0;font-size:12px}
+dt{color:var(--dim)}
+dd{margin:0;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dim);margin-right:6px;vertical-align:middle}
+.dot.live{background:var(--on);box-shadow:0 0 8px rgba(74,222,128,.9)}

@@ -1,0 +1,5 @@
+.pio/
+src/web_html.h
+src/web_assets.h
+include/secrets.h
+host/build/

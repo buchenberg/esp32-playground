@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>voicebox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>voicebox &middot; esp32</h1>
+<div class="grid">
+  <section class="panel wide">
+    <h2>engine &middot; 24 models</h2>
+    <div class="engines" id="engines"></div>
+    <p class="hint">indices 0&ndash;7 are the firmware-2.0 models &middot; click to switch, audio follows at the next block</p>
+  </section>
+  <section class="panel">
+    <h2>voice</h2>
+    <div class="ctl"><span class="chk">note</span>
+      <input type="range" id="note" min="0" max="96" step="0.5" value="48" aria-label="note">
+      <span class="mono wide" id="noteNow">48.0</span></div>
+    <div class="ctl"><span class="chk">harmonics</span>
+      <input type="range" id="harmonics" min="0" max="1" step="0.01" value="0.5" aria-label="harmonics">
+      <span class="mono" id="harmonicsNow">0.50</span></div>
+    <div class="ctl"><span class="chk">timbre</span>
+      <input type="range" id="timbre" min="0" max="1" step="0.01" value="0.5" aria-label="timbre">
+      <span class="mono" id="timbreNow">0.50</span></div>
+    <div class="ctl"><span class="chk">morph</span>
+      <input type="range" id="morph" min="0" max="1" step="0.01" value="0.5" aria-label="morph">
+      <span class="mono" id="morphNow">0.50</span></div>
+    <div class="ctl"><span class="chk">decay</span>
+      <input type="range" id="decay" min="0" max="1" step="0.01" value="0.5" aria-label="decay">
+      <span class="mono" id="decayNow">0.50</span></div>
+    <div class="ctl"><span class="chk">lpg</span>
+      <input type="range" id="lpg" min="0" max="1" step="0.01" value="0.5" aria-label="lpg colour">
+      <span class="mono" id="lpgNow">0.50</span></div>
+    <div class="ctl">
+      <button class="btn" id="trigger">trigger</button>
+      <span class="mono" id="level">0.00</span>
+    </div>
+    <p class="hint">trigger = a ~60 ms gated pluck &middot; midi keys hold real gates</p>
+  </section>
+  <section class="panel">
+    <h2>envelope &middot; filter</h2>
+    <div class="ctl"><span class="chk">attack</span>
+      <input type="range" id="attack" min="0.001" max="1" step="0.001" value="0.002" aria-label="attack seconds">
+      <span class="mono wide" id="attackNow">0.00</span></div>
+    <div class="ctl"><span class="chk">decay</span>
+      <input type="range" id="env_decay" min="0.001" max="4" step="0.01" value="0.2" aria-label="envelope decay seconds">
+      <span class="mono wide" id="env_decayNow">0.20</span></div>
+    <div class="ctl"><span class="chk">sustain</span>
+      <input type="range" id="env_sustain" min="0" max="1" step="0.01" value="0.8" aria-label="sustain level">
+      <span class="mono" id="env_sustainNow">0.80</span></div>
+    <div class="ctl"><span class="chk">release</span>
+      <input type="range" id="env_release" min="0.001" max="4" step="0.01" value="0.25" aria-label="release seconds">
+      <span class="mono wide" id="env_releaseNow">0.25</span></div>
+    <div class="ctl"><span class="chk">cutoff</span>
+      <input type="range" id="cutoff" min="20" max="16000" step="20" value="9000" aria-label="filter cutoff hz">
+      <span class="mono wide" id="cutoffNow">9000</span></div>
+    <div class="ctl"><span class="chk">resonance</span>
+      <input type="range" id="resonance" min="0" max="1" step="0.01" value="0.2" aria-label="resonance">
+      <span class="mono" id="resonanceNow">0.20</span></div>
+    <div class="ctl"><span class="chk">env&rarr;cut</span>
+      <input type="range" id="env_amt" min="0" max="1" step="0.01" value="0" aria-label="envelope to cutoff amount">
+      <span class="mono" id="env_amtNow">0.00</span></div>
+    <p class="hint">env&rarr;cut sweeps up to +4 oct above cutoff on every note</p>
+  </section>
+  <section class="panel">
+    <h2>delay &middot; chorus</h2>
+    <div class="ctl"><span class="chk">dly time</span>
+      <input type="range" id="delay_time" min="0.02" max="0.10" step="0.002" value="0.10" aria-label="delay seconds">
+      <span class="mono wide" id="delay_timeNow">0.10</span></div>
+    <div class="ctl"><span class="chk">dly feed</span>
+      <input type="range" id="delay_fb" min="0" max="0.92" step="0.01" value="0.35" aria-label="delay feedback">
+      <span class="mono" id="delay_fbNow">0.35</span></div>
+    <div class="ctl"><span class="chk">dly mix</span>
+      <input type="range" id="delay_mix" min="0" max="1" step="0.01" value="0" aria-label="delay mix">
+      <span class="mono" id="delay_mixNow">0.00</span></div>
+    <div class="ctl"><span class="chk">cho amt</span>
+      <input type="range" id="chorus_amt" min="0" max="1" step="0.01" value="0" aria-label="chorus amount">
+      <span class="mono" id="chorus_amtNow">0.00</span></div>
+    <div class="ctl"><span class="chk">cho rate</span>
+      <input type="range" id="chorus_rate" min="0.05" max="6" step="0.05" value="0.6" aria-label="chorus rate hz">
+      <span class="mono" id="chorus_rateNow">0.60</span></div>
+  </section>
+  <section class="panel">
+    <h2>reverb</h2>
+    <div class="ctl"><span class="chk">decay</span>
+      <input type="range" id="rev_decay" min="0.2" max="8" step="0.1" value="1.5" aria-label="reverb decay seconds">
+      <span class="mono wide" id="rev_decayNow">1.5</span></div>
+    <div class="ctl"><span class="chk">damp</span>
+      <input type="range" id="rev_damp" min="0" max="1" step="0.01" value="0.4" aria-label="reverb damping">
+      <span class="mono" id="rev_dampNow">0.40</span></div>
+    <div class="ctl"><span class="chk">mix</span>
+      <input type="range" id="rev_mix" min="0" max="1" step="0.01" value="0" aria-label="reverb mix">
+      <span class="mono" id="rev_mixNow">0.00</span></div>
+  </section>
+  <section class="panel">
+    <h2>midi</h2>
+    <div class="ctl">
+      <button class="btn" id="midi">midi bridge</button>
+      <span class="mono wide" id="midiState">off</span>
+    </div>
+    <p class="hint">last-note priority, one voice &middot; via the keyboard:</p>
+    <p class="hint">python3 tools/midi_relay.py --host voicebox-esp32.local</p>
+    <p class="hint">in-page bridge needs https (browser rule); the relay always works</p>
+  </section>
+  <section class="panel wide">
+    <h2>scope &middot; l / r</h2>
+    <canvas id="scope" width="560" height="96"></canvas>
+    <div class="ctl">
+      <button class="btn" id="listen">listen</button>
+      <span class="mono" id="listenState">off</span>
+      <span class="chk">browser tap of the dac signal — wire a pcm5102a for real audio</span>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>board</h2>
+    <dl>
+      <dt>link</dt><dd><span class="dot" id="live"></span><span id="link">connecting</span></dd>
+      <dt>ip</dt><dd id="ip">&mdash;</dd>
+      <dt>rssi</dt><dd id="rssi">&mdash;</dd>
+      <dt>heap</dt><dd id="heap">&mdash;</dd>
+      <dt>uptime</dt><dd id="up">&mdash;</dd>
+      <dt>slot</dt><dd id="slot">&mdash;</dd>
+      <dt>rate</dt><dd id="rate">&mdash;</dd>
+    </dl>
+  </section>
+</div>
+<script src="app.js"></script>
+</body></html>
