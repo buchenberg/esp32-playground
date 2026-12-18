@@ -17,6 +17,28 @@ pio run -e esp32dev-ota -t upload
 
 `include/secrets.h` is shared with `../blinky` and is gitignored.
 
+## Run it on the laptop (no board)
+
+`native/` compiles `src/main.cpp` unmodified against small stand-ins for the
+Arduino-ESP32 API, so the web UI, the HTTP API and both liquid networks run as
+an ordinary Linux/macOS process:
+
+```bash
+make -C native run                  # needs only a C++17 compiler
+# then open http://127.0.0.1:2020/
+```
+
+Real: every route, the embedded page, the 50 Hz tick, the trained weights.
+Simulated: WiFi (always "connected"; `/status` reports the chip as `host-sim`),
+GPIO (levels are kept in memory and echoed on stdout, which is the only way to
+"see" a blink), `/scan` (always empty) and OTA (does nothing).
+
+`AGENTHANDS_PORT` changes the port and `AGENTHANDS_BIND` the interface. The
+default binds to loopback only, because the API has no authentication.
+
+To drive it from an agent, give the MCP shim that address instead of the
+board's mDNS name: run it with `ESP32_BASE_URL=http://127.0.0.1:2020`.
+
 ## Board API
 
 | Endpoint | Purpose |

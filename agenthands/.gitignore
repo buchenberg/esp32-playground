@@ -6,3 +6,4 @@ training/__pycache__/
 training/model.pt
 training/verify_core
 training/*.log
+native/build/
